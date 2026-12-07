@@ -63,3 +63,47 @@ def outer():
     return n
 print(outer())
 
+#class syntax anatomy of a class:
+class student:
+    def __init__(self,name):
+        self.name=name
+    def show(self):
+        print("Hi",self.name)
+s1=student("anjali")
+s1.show()
+
+
+#your first class and object
+class car:
+    def __init__(self,brand,color):
+        self.brand=brand
+        self.color=color
+    def describe(self):
+        print(self.color,self.brand)
+car1=car("toyota","red")
+car2=car("honda","blue")
+car1.describe()
+car2.describe()
+print(car1.brand)
+
+
+## understanding __int__self
+
+class Counter:
+    def __init__(self):
+        self.value = 0
+
+    def add(self):
+        self.value += 1
+
+a = Counter()
+b = Counter()
+
+a.add()
+a.add()
+b.add()
+
+print(a.value, b.value)
+    
+    
+
