@@ -36,10 +36,10 @@ def send_email(sender, recipient, subject, body):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Send an email using SMTP")
-    parser.add_argument("recipient")
-    parser.add_argument("subject")
-    parser.add_argument("body")
-    parser.add_argument("--sender", default=os.getenv("SMTP_USER"))
+    parser.add_argument("recipient", nargs="?", default="tanishaasharma20@gmail.com")
+    parser.add_argument("subject", nargs="?", default="application")
+    parser.add_argument("body", nargs="?", default="This is a test email sent using Python SMTP.")
+    parser.add_argument("--sender", default=os.getenv("SMTP_USER", "anjalianjali97652@gmail.com"))
     args = parser.parse_args()
 
     if not args.sender:
