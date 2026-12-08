@@ -36,15 +36,6 @@ def fibonacci(n):
         yield a
         a, b = b, a + b
 
-
-def factorial(n):
-    if n < 0:
-        raise ValueError("Factorial is not defined for negative numbers")
-    if n == 0 or n == 1:
-        return 1
-    return n * factorial(n - 1)
-
-
 def mydecorator(func):
     def wrapper():
         print("Before calling the function")
@@ -56,3 +47,15 @@ def say_hello():
     print("hello")
 
 say_hello()
+
+# Lambda function for addition
+add = lambda a, b: a + b
+
+# factorical using recursion
+
+def factorial(n):
+    if n < 0:
+        raise ValueError("Factorial is not defined for negative numbers")
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
