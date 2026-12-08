@@ -13,6 +13,8 @@ def send_email(sender, recipient, subject, body):
 
     if not smtp_user or not smtp_password:
         raise ValueError("Set SMTP_USER and SMTP_PASSWORD environment variables")
+    if smtp_port not in (465, 587):
+        raise ValueError("SMTP_PORT must be 465 or 587")
 
     message = EmailMessage()
     message["From"] = sender
@@ -22,11 +24,11 @@ def send_email(sender, recipient, subject, body):
 
     if smtp_port == 465:
         context = ssl.create_default_context()
-        with smtplib.SMTP_SSL(smtp_host, smtp_port, context=context) as server:
+        with smtplib.SMTP_SSL(smtp_host, smtp_port, context=context, timeout=30) as server:
             server.login(smtp_user, smtp_password)
             server.send_message(message)
     else:
-        with smtplib.SMTP(smtp_host, smtp_port) as server:
+        with smtplib.SMTP(smtp_host, smtp_port, timeout=30) as server:
             server.starttls(context=ssl.create_default_context())
             server.login(smtp_user, smtp_password)
             server.send_message(message)
