@@ -29,4 +29,22 @@ for num in obj:
 obj = customManger(1, 10, -2)
 for num in obj:
     print(num)
-            
+
+def fibonacci(n):
+    a, b = 0, 1
+    for _ in range(n):
+        yield a
+        a, b = b, a + b
+
+
+def mydecorator(func):
+    def wrapper():
+        print("Before calling the function")
+        func()
+        print("After calling the function")
+    return wrapper
+@mydecorator
+def my_function():
+    print("hello")
+
+say_hello()
