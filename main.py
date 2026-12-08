@@ -37,6 +37,14 @@ def fibonacci(n):
         a, b = b, a + b
 
 
+def factorial(n):
+    if n < 0:
+        raise ValueError("Factorial is not defined for negative numbers")
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
+
+
 def mydecorator(func):
     def wrapper():
         print("Before calling the function")
@@ -44,7 +52,7 @@ def mydecorator(func):
         print("After calling the function")
     return wrapper
 @mydecorator
-def my_function():
+def say_hello():
     print("hello")
 
 say_hello()
