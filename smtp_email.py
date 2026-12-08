@@ -30,16 +30,25 @@ def send_email(sender, recipient, subject, body):
     message["Subject"] = subject
     message.set_content(body)
 
-    if smtp_port == 465:
+    try:
         context = ssl.create_default_context()
-        with smtplib.SMTP_SSL(smtp_host, smtp_port, context=context, timeout=30) as server:
-            server.login(smtp_user, smtp_password)
-            server.send_message(message)
-    else:
-        with smtplib.SMTP(smtp_host, smtp_port, timeout=30) as server:
-            server.starttls(context=ssl.create_default_context())
-            server.login(smtp_user, smtp_password)
-            server.send_message(message)
+        if smtp_port == 465:
+            with smtplib.SMTP_SSL(
+                smtp_host, smtp_port, context=context, timeout=30
+            ) as server:
+                server.login(smtp_user, smtp_password)
+                server.send_message(message)
+        else:
+            with smtplib.SMTP(
+                smtp_host, smtp_port, timeout=30
+            ) as server:
+                server.ehlo()
+                server.starttls(context=context)
+                server.ehlo()
+                server.login(smtp_user, smtp_password)
+                server.send_message(message)
+    except (smtplib.SMTPException, OSError, ssl.SSLError) as error:
+        raise RuntimeError(f"Email sending failed: {error}") from error
 
 
 if __name__ == "__main__":
